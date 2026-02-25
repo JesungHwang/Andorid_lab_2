@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Hwang_Lab_3</string>
+    <string name="locked_message">Data is Locked</string>
+    <string name="landscape_message">Rotate back to Portrait to unlock</string>
+    <string name="secret_data">
+        LastName, 123456789\n
+        Bank Account: 111-222\n
+        PIN: 9999
+    </string>
+</resources>
