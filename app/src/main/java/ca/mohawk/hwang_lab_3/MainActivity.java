@@ -1,3 +1,6 @@
+//I, Jesung Hwang, 000733643 certify that this material is my original work.
+//No other person's work has been used without due acknowledgement.
+
 package ca.mohawk.hwang_lab_3;
 
 import android.os.Bundle;

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Hwang_Lab_3</string>
+    <string name="app_name">Lab 3 - Hwang 000733643</string>
     <string name="locked_message">Data is Locked</string>
     <string name="landscape_message">Rotate back to Portrait to unlock</string>
     <string name="secret_data">
