@@ -18,15 +18,24 @@ public class MainActivity extends AppCompatActivity {
     private boolean isUnlocked = false;
     private boolean failedAttempt = false;
     private Snackbar passwordSnackBar;
-    private AlertDialog alertDialog;
+    private boolean showSnackBar = false;
     private final String PASSWORD = "1234";
 
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("showSnackBar", showSnackBar);
+        outState.putBoolean("isUnlocked", isUnlocked);
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
+        if (savedInstanceState != null) {
+            showSnackBar = savedInstanceState.getBoolean("showSnackBar", false);
+            isUnlocked = savedInstanceState.getBoolean("isUnlocked", false);
+        }
         TextView textview = findViewById(R.id.textView);
         textview.setText(getString(R.string.locked_message));
     }
@@ -74,7 +83,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void handleRotation() {
-
         int rotation = getDisplay().getRotation();
         boolean isPortrait = (rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180);
         TextView tv = findViewById(R.id.textView);
@@ -83,6 +91,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (!isPortrait) {
+            showSnackBar = true;
             dismissSnackBar();
             tv.setText(getString(R.string.landscape_message));
             return;
@@ -92,7 +101,9 @@ public class MainActivity extends AppCompatActivity {
             tv.setText(getString(R.string.locked_message));
             return;
         }
-        onShowSnackBar(null);
+        if(showSnackBar){
+            onShowSnackBar(null);
+        }
     }
 
     public void showDialog(View v) {
@@ -100,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog.Builder builder =new AlertDialog.Builder(this);
         builder.setMessage("Wrong Password");
         builder.setCancelable(false);
-        alertDialog = builder.create();
+        AlertDialog alertDialog = builder.create();
         alertDialog.show();
     }
 }
